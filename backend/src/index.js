@@ -1,15 +1,33 @@
-import express from "express"
-const app = express()
-const port = 3000
+import dotenv from "dotenv";
+dotenv.config();
+import mongoose from "mongoose";
+import { DB_NAME } from "./constants.js";
 
-app.get('/',(req,res) =>{
-    res.send("Welcome my owner !!!!!!!")
-})
+import connectDB from "./db/index.js";
 
-app.get('/home',(req,res)=>{
-    res.send("This is the home page")
-})
+connectDB();
 
-app.listen(port,(req,res)=>{
-    console.log(`server is listing at post ${port}`)
-})
+
+/*
+
+import express from "express";
+
+const app = express();
+
+(async ()=>{
+    try {
+        await mongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`)
+        console.log("MongoDB is connected successfully")
+        app.on("error",(error)=>{
+            console.log("ERROR: ", error);
+            throw error;
+        });
+        app.listen(process.env.PORT,()=>
+            console.log(`App is listening on  port ${process.env.PORT}`));
+    } catch (error) {
+       console.log("ERROR: ",error);
+       throw error;
+    }
+})();
+
+*/
